@@ -1,0 +1,2343 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0, viewport-fit=cover' name='viewport'/>
+  <title><data:blog.pageTitle/></title>
+
+  <!-- =================================================================
+       WHATSAPP & SOCIAL SHARE PREVIEW (OPEN GRAPH META TAGS)
+       Tokens: {{GROOM_NAME}}, {{BRIDE_NAME}}, {{WEDDING_DATE_SHORT}},
+               {{CITY_TEXT}}, {{OG_IMAGE_URL}}
+       ================================================================= -->
+  <meta content='{{GROOM_NAME}} &amp; {{BRIDE_NAME}} — Wedding Invitation ({{WEDDING_DATE_SHORT}})' property='og:title'/>
+  <meta content='With the blessings of our families, we joyfully invite you to celebrate our wedding in {{CITY_TEXT}}. Tap to view events, venue maps, and RSVP.' property='og:description'/>
+  <meta content='{{OG_IMAGE_URL}}' property='og:image'/>
+  <meta content='image/jpeg' property='og:image:type'/>
+  <meta content='1200' property='og:image:width'/>
+  <meta content='630' property='og:image:height'/>
+  <meta content='website' property='og:type'/>
+  <meta content='summary_large_image' name='twitter:card'/>
+  <meta content='{{GROOM_NAME}} &amp; {{BRIDE_NAME}} — Wedding Invitation ({{WEDDING_DATE_SHORT}})' name='twitter:title'/>
+  <meta content='With the blessings of our families, we joyfully invite you to celebrate our wedding in {{CITY_TEXT}}.' name='twitter:description'/>
+  <meta content='{{OG_IMAGE_URL}}' name='twitter:image'/>
+
+  <!-- Fast Google Fonts with display=swap for PageSpeed -->
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
+
+  <b:skin><![CDATA[
+    /*
+    ====================================================================
+    THEME DESIGNER COLORS (Blogger > Theme > Customize > Advanced)
+    Only valid type="color" variables are used here so Blogger Restore
+    and Customize always parse cleanly.
+    ====================================================================
+    <Group description="Theme Colors">
+      <Variable name="bg.color" description="Page Background Color" type="color" default="#faf6f0" value="#faf6f0"/>
+      <Variable name="surface.color" description="Card Surface Color" type="color" default="#ffffff" value="#ffffff"/>
+      <Variable name="text.color" description="Primary Text Color" type="color" default="#2d2622" value="#2d2622"/>
+      <Variable name="muted.color" description="Secondary Text Color" type="color" default="#6e6259" value="#6e6259"/>
+      <Variable name="accent.color" description="Primary Accent Color" type="color" default="#8e4a3b" value="#8e4a3b"/>
+      <Variable name="gold.color" description="Gold Highlight Color" type="color" default="#c59b5f" value="#c59b5f"/>
+    </Group>
+    */
+
+    :root {
+      --bg: $(bg.color);
+      --surface: $(surface.color);
+      --text: $(text.color);
+      --muted: $(muted.color);
+      --accent: $(accent.color);
+      --gold: $(gold.color);
+      /* IDEAL REPEATABLE SITE TEXTURE: 300 x 300 px seamless PNG under 30 KB */
+      --texture: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(45, 38, 34, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      position: relative;
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background-color: var(--bg);
+      background-image: var(--texture);
+      background-repeat: repeat;
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-bottom: 88px; /* Breathing room for floating bottom nav */
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); text-decoration: none; }
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      margin: 0 0 0.5rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    /* Hide required Blogger Blog1 widget and auto-printed HTML gadget titles */
+    #blog-hidden { display: none !important; }
+    .widget.HTML > .title,
+    .widget.HTML > h2.title,
+    .widget.HTML > h3.title {
+      display: none !important;
+    }
+
+    /* =================================================================
+       SHARED SECTION SHELL
+       ================================================================= */
+    .w-section {
+      position: relative;
+      padding: clamp(3.2rem, 7vw, 5.5rem) 1.25rem;
+      overflow: hidden;
+      isolation: isolate;
+      background-repeat: repeat;
+    }
+    .w-inner {
+      position: relative;
+      z-index: 3;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    .w-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+    .w-title {
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      text-align: center;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+    .w-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(197, 155, 95, 0.28);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 4vw, 2rem);
+      box-shadow: var(--shadow);
+    }
+
+    /* 4 Independent Corner PNGs */
+    .w-corner {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      width: var(--corner-size, clamp(72px, 18vw, 150px));
+      height: auto;
+      opacity: 0.92;
+    }
+    .w-corner.tl { top: 0; left: 0; }
+    .w-corner.tr { top: 0; right: 0; }
+    .w-corner.bl { bottom: 0; left: 0; }
+    .w-corner.br { bottom: 0; right: 0; }
+
+    /* Seamless Cross-Fade Looping Video Background */
+    .w-bg-video-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .w-bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.36;
+      transition: opacity 0.4s ease;
+    }
+    .w-bg-video.is-fading { opacity: 0 !important; }
+    .w-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(250,246,240,0.50), rgba(250,246,240,0.74));
+    }
+
+    /* Shared Buttons & Responsive 2-Column Utility */
+    .w-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.78rem 1.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .w-btn:hover { transform: translateY(-2px); opacity: 0.94; color: #fff; }
+    .w-btn-outline { background: transparent; color: var(--accent); }
+    .w-btn-outline:hover { color: var(--accent); background: rgba(142, 74, 59, 0.06); }
+    .w-btn-sm { padding: 0.52rem 1.05rem; font-size: 0.84rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 680px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Overlapping Paper-Cut Section Dividers (HTML1, HTML6, HTML2, HTML8, HTML7, HTML4, HTML5) */
+    .w-overlap-divider {
+      position: relative;
+      z-index: 10;
+      height: var(--div-pad, 0px);
+      overflow: visible;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+    }
+    .w-overlap-divider img {
+      width: min(var(--div-w-mob, 270px), 84vw);
+      height: auto;
+      display: block;
+      transform: translateY(var(--div-shift-y, 0px));
+      filter: drop-shadow(0 8px 14px rgba(45, 38, 34, 0.18));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    @media (min-width: 768px) {
+      .w-overlap-divider img {
+        width: min(var(--div-w-desk, 460px), 78vw);
+      }
+    }
+  ]]></b:skin>
+</head>
+<body>
+
+  <!-- Required hidden Blog widget so Blogger validates and restores the theme -->
+  <b:section id='blog-hidden' showaddelement='no'>
+    <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+      <b:includable id='main'/>
+    </b:widget>
+  </b:section>
+
+  <!-- =================================================================
+       LAYOUT ZONE 1: REVEAL, EFFECTS, PARALLAX, HANGINGS & CONTROLS
+       ================================================================= -->
+  <b:section id='v3-controls' name='1. Reveal, Effects, Parallax, Hangings &amp; Controls' showaddelement='yes'>
+
+    <!-- WIDGET 01: PASTEL LOADER + AUTO-PLAY REVEAL VIDEO -->
+    <b:widget id='HTML201' locked='false' title='01. Open Reveal (Loader + Auto-Play Video)' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 01: FIXED LOADER + AUTO-PLAY REVEAL VIDEO
+  - Pastel gradient theme matched to ivory, blush, gold, and terracotta.
+  - Direct listeners ensure Skip or tapping anywhere always dismisses it.
+-->
+<style>
+  :root {
+    --loader-bg: linear-gradient(135deg, #faf6f0 0%, #f6e4de 50%, #f3ead8 100%);
+    --loader-name-color: #8e4a3b;
+    --loader-sub-color: #7c6b60;
+    --loader-ring-track: rgba(197, 155, 95, 0.26);
+    --loader-ring-accent: #8e4a3b;
+    --loader-ring-gold: #c59b5f;
+  }
+
+  #v3-reveal-overlay {
+    position: fixed; inset: 0; z-index: 99999;
+    background: var(--loader-bg);
+    background-size: 200% 200%;
+    animation: v3SoftGlow 6s ease infinite;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; color: var(--loader-name-color);
+    transition: opacity 0.85s ease, visibility 0.85s ease;
+  }
+  @keyframes v3SoftGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  #v3-reveal-overlay.v3-hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  #v3-reveal-loader {
+    position: absolute; inset: 0; z-index: 4;
+    background: var(--loader-bg);
+    background-size: 200% 200%;
+    animation: v3SoftGlow 6s ease infinite;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+  }
+  #v3-reveal-loader.v3-done {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  #v3-reveal-loader p { color: var(--loader-name-color) !important; }
+  #v3-reveal-loader span { color: var(--loader-sub-color) !important; opacity: 0.85 !important; }
+
+  .v3-spinner {
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 3px solid var(--loader-ring-track);
+    border-top-color: var(--loader-ring-accent);
+    border-right-color: var(--loader-ring-gold);
+    animation: v3Spin 0.95s linear infinite;
+  }
+  @keyframes v3Spin { to { transform: rotate(360deg); } }
+
+  #v3-reveal-video {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity 0.55s ease;
+  }
+  #v3-reveal-video.v3-ready { opacity: 0.94; }
+
+  .v3-reveal-caption {
+    position: relative; z-index: 3; padding: 1.25rem 2.2rem;
+    background: rgba(250, 246, 240, 0.78);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(197, 155, 95, 0.45);
+    border-radius: 22px; pointer-events: none;
+    box-shadow: 0 10px 30px rgba(45, 38, 34, 0.12);
+  }
+  .v3-reveal-caption p,
+  .v3-reveal-caption h2 { color: var(--loader-name-color) !important; }
+
+  #v3-reveal-skip {
+    position: absolute; top: 18px; right: 18px; z-index: 10;
+    background: rgba(255, 255, 255, 0.82); color: var(--loader-name-color);
+    border: 1px solid rgba(197, 155, 95, 0.55); padding: 0.45rem 1.05rem;
+    border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 4px 12px rgba(45, 38, 34, 0.1);
+  }
+</style>
+
+<div id="v3-reveal-overlay" data-reveal-duration="4500" data-max-wait="3000">
+  <div id="v3-reveal-loader">
+    <div class="v3-spinner"></div>
+    <p class="serif" style="font-size:1.45rem;letter-spacing:0.12em;color:#f3e5d0;margin:0;">{{GROOM_NAME}} &amp; {{BRIDE_NAME}}</p>
+    <span style="font-size:0.74rem;letter-spacing:0.22em;text-transform:uppercase;opacity:0.7;">Loading Invitation</span>
+  </div>
+
+  <button id="v3-reveal-skip" type="button">Skip &#x2715;</button>
+
+  <video id="v3-reveal-video" autoplay muted playsinline preload="auto"
+    poster="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=75"
+    src="https://videos.pexels.com/video-files/27645917/12194002_2560_1440_25fps.mp4">
+  </video>
+
+  <div class="v3-reveal-caption">
+    <p style="letter-spacing:0.24em;text-transform:uppercase;font-size:0.76rem;margin:0 0 0.35rem;opacity:0.9;">Wedding Invitation</p>
+    <h2 class="serif" style="font-size:clamp(2.2rem,7vw,3rem);color:#fff;margin:0;">{{GROOM_NAME}} &amp; {{BRIDE_NAME}}</h2>
+  </div>
+</div>
+
+<script>
+(function() {
+  document.querySelectorAll('#reveal-overlay').forEach(function(oldEl) {
+    oldEl.remove();
+  });
+
+  var overlay = document.getElementById('v3-reveal-overlay');
+  var loader = document.getElementById('v3-reveal-loader');
+  var vid = document.getElementById('v3-reveal-video');
+  var skipBtn = document.getElementById('v3-reveal-skip');
+  if (!overlay) return;
+
+  var started = false;
+  var closed = false;
+  var durationMs = parseInt(overlay.dataset.revealDuration || '4500', 10);
+  var maxWaitMs = parseInt(overlay.dataset.maxWait || '3000', 10);
+
+  function closeNow(tryMusic) {
+    if (closed) return;
+    closed = true;
+    overlay.classList.add('v3-hidden');
+    setTimeout(function() {
+      if (vid) { try { vid.pause(); } catch (e) {} }
+      overlay.style.display = 'none';
+    }, 900);
+    if (tryMusic) {
+      var audio = document.getElementById('bg-music');
+      var fab = document.getElementById('music-fab');
+      if (audio && audio.paused) {
+        audio.play().then(function() { if (fab) fab.classList.add('playing'); }).catch(function() {});
+      }
+    }
+  }
+
+  function startShow() {
+    if (started || closed) return;
+    started = true;
+    if (loader) loader.classList.add('v3-done');
+    if (vid) {
+      vid.classList.add('v3-ready');
+      var p = vid.play();
+      if (p && p.catch) {
+        p.catch(function() {
+          setTimeout(function() { closeNow(false); }, 2200);
+        });
+      }
+      vid.addEventListener('ended', function() { closeNow(false); });
+    }
+    var closeAfter = durationMs > 0 ? durationMs : 5500;
+    setTimeout(function() { closeNow(false); }, closeAfter);
+  }
+
+  if (skipBtn) {
+    skipBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      closeNow(true);
+    });
+  }
+  overlay.addEventListener('click', function() {
+    if (started) closeNow(true);
+  });
+
+  if (vid) {
+    if (vid.readyState >= 3) {
+      startShow();
+    } else {
+      vid.addEventListener('canplay', startShow, { once: true });
+      vid.addEventListener('loadeddata', startShow, { once: true });
+      vid.addEventListener('error', function() {
+        if (loader) loader.classList.add('v3-done');
+        if (vid) vid.classList.add('v3-ready');
+        started = true;
+        setTimeout(function() { closeNow(false); }, 1800);
+      }, { once: true });
+    }
+  }
+
+  setTimeout(startShow, maxWaitMs);
+  setTimeout(function() { closeNow(false); }, maxWaitMs + (durationMs > 0 ? durationMs : 5500) + 500);
+})();
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- SIMPLE NON-PARALLAX SCROLLING BORDER WIDGET -->
+    <b:widget id='HTML3' locked='false' title='Simple Border' type='HTML' version='2' visible='false'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  =====================================================================
+  SINGLE-LAYER SCROLLING BORDER WIDGET (NON-PARALLAX, PURE CSS)
+  =====================================================================
+-->
+<style>
+  :root {
+    --cb-img: url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrhuvX0IPt0KoU0EZawEqJtXfP7DYgos_KBYV2fU3WXkiESRryjiipox-VFGqz0k6Lbaslf3WtsTEdt5G0wDVssF24j47dvTcLfyAInruX_xnPzfVQDt2g3XMWkI2GtJavEHkThqUzgbdmRKNLpacIuHS9RuVvfG1KIHV1Px4ty-r9-OhC_G0zI6uUJyA/s1600/papercut1sml.png");
+    --cb-width-mobile: 38px;
+    --cb-width-desktop: 80px;
+    --cb-opacity: 0.95;
+    --cb-offset-mobile: -6px;
+    --cb-offset-desktop: 0px;
+    --cb-shadow-x: 4px;
+    --cb-shadow-y: 6px;
+    --cb-shadow-blur: 4px;
+    --cb-shadow-color: rgba(110, 68, 48, 0.42);
+  }
+
+  .widget.HTML > .title,
+  .widget.HTML > h2.title,
+  .widget.HTML > h3.title {
+    display: none !important;
+  }
+
+  body { position: relative; }
+
+  .cb-stage {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .cb-stage-shadow { z-index: 17; mix-blend-mode: multiply; }
+  .cb-stage-art { z-index: 18; }
+
+  .cb-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--cb-width-mobile);
+    background-image: var(--cb-img);
+    background-repeat: repeat-y;
+    background-size: 100% auto;
+    background-position: left top;
+    opacity: var(--cb-opacity);
+  }
+  .cb-side.left { left: var(--cb-offset-mobile); }
+  .cb-side.right { right: var(--cb-offset-mobile); transform: scaleX(-1); }
+
+  .cb-stage-shadow .cb-side {
+    filter: brightness(0) invert(1) drop-shadow(var(--cb-shadow-x) var(--cb-shadow-y) var(--cb-shadow-blur) var(--cb-shadow-color));
+  }
+
+  @media (min-width: 768px) {
+    .cb-side { width: var(--cb-width-desktop); }
+    .cb-side.left { left: var(--cb-offset-desktop); }
+    .cb-side.right { right: var(--cb-offset-desktop); }
+  }
+</style>
+
+<div class="cb-stage cb-stage-shadow" aria-hidden="true">
+  <div class="cb-side left"></div>
+  <div class="cb-side right"></div>
+</div>
+
+<div class="cb-stage cb-stage-art" aria-hidden="true">
+  <div class="cb-side left"></div>
+  <div class="cb-side right"></div>
+</div>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 02: AMBIENT FALLING PETALS / RISING BALLOONS -->
+    <b:widget id='HTML202' locked='false' title='02. Ambient Effect (Falling Petals / Rising Balloons)' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 02: AMBIENT FALLING PETALS OR RISING BALLOONS
+-->
+<style>
+  #ambient-canvas { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+</style>
+
+<canvas id="ambient-canvas"
+  data-mode="petals"
+  data-count="3"
+  data-speed="0.8"
+  data-size="30"
+  data-opacity="0.86"
+  data-color="#d88c8a"
+  data-custom-imgs="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjO1gc13LW1IqtK4ee9MByCAKP-yoE7zFscQ64FUdOhjs_n-UxFR1TpOHIXDyqUIkWLm8TUJv8FWHD7Y3bMLlKIKG_n1HU8dDgpmUwkOBoUrxbt5370NkYVFHtKlY2sw5j0qY0KK4CYEDUChrzNFiE_bf3l4HmeKQmwq4TUPqqOfZfjm4ymh9o1oBiWJTo/s1600/petal1.png, https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhVxh4EltYDa0fMC5J4HTJK-y_dzyoRfGbI0rVDOTeh9z117IFsSc66TZoye4XvgKEx6-JDWp6nVLcSR6WxrZ30Oojuc0_MfsAu6EnSHe6XPkybiZ50l1j5gPEhLxQx_kwtU1SPQMCYz-1jzzFO5fOYjTcOnUyOnG2aPGEU-Sp4Z3g-rdj2-jOSWFPAz6E/s1600/petal2.png, https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8QD_dJxg4fTbwT_PIA9leLVutBfajweESC1td7jGHqKcb6BuxZ_874c6WcXfPFbq3fq2xDrFEiSt1WRZaNfthT6tJVLLK0pFzxEyYlPFPeq1ZqMu08sK7CEoH4Bg9MosGG6F7atqjOQCUXxhEmiO4ymjq8FFFgoNCiRipzF8rm77bR5C4gbAMKs_r_MM/s1600/petal3.png">
+</canvas>
+
+<script>
+(function() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var canvas = document.getElementById('ambient-canvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+
+  var mode = (canvas.dataset.mode || 'petals').toLowerCase();
+  var count = parseInt(canvas.dataset.count || '16', 10);
+  var speed = parseFloat(canvas.dataset.speed || '1.05');
+  var baseSize = parseFloat(canvas.dataset.size || '38');
+  var alpha = parseFloat(canvas.dataset.opacity || '0.86');
+  var color = canvas.dataset.color || '#d88c8a';
+
+  var rawUrls = (canvas.dataset.customImgs || '')
+    .split(',')
+    .map(function(s) { return s.trim(); })
+    .filter(Boolean);
+
+  var loadedImgs = [];
+  var vw = window.innerWidth;
+  var vh = window.innerHeight;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize() {
+    vw = window.innerWidth;
+    vh = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(vw * dpr);
+    canvas.height = Math.round(vh * dpr);
+    canvas.style.width = vw + 'px';
+    canvas.style.height = vh + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function getNaturalSize(w, imgObj) {
+    if (imgObj && imgObj.complete && imgObj.naturalWidth > 0) {
+      return { w: w, h: w * (imgObj.naturalHeight / imgObj.naturalWidth) };
+    }
+    return { w: w, h: mode === 'balloons' ? w * 1.45 : w * 0.72 };
+  }
+
+  function spawnParticle(initialScatter) {
+    var w = baseSize * (0.76 + Math.random() * 0.48);
+    var imgObj = loadedImgs.length ? loadedImgs[Math.floor(Math.random() * loadedImgs.length)] : null;
+    var sz = getNaturalSize(w, imgObj);
+    var halfH = sz.h / 2;
+    var yPos;
+
+    if (mode === 'balloons') {
+      var minStartY = vh + halfH + 35;
+      yPos = initialScatter
+        ? minStartY + Math.random() * (vh * 1.05)
+        : minStartY + Math.random() * 140;
+    } else {
+      var maxStartY = -halfH - 35;
+      yPos = initialScatter
+        ? maxStartY - Math.random() * (vh * 1.05)
+        : maxStartY - Math.random() * 140;
+    }
+
+    return {
+      x: Math.random() * vw,
+      y: yPos,
+      w: w,
+      img: imgObj,
+      vy: (0.65 + Math.random() * 1.05) * speed * (mode === 'balloons' ? -1 : 1),
+      vx: (Math.random() - 0.5) * 0.5,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.025,
+      swayPhase: Math.random() * Math.PI * 2
+    };
+  }
+
+  var parts = [];
+  var running = false;
+
+  function startAnimation() {
+    if (running) return;
+    running = true;
+    for (var i = 0; i < count; i++) parts.push(spawnParticle(true));
+    requestAnimationFrame(draw);
+  }
+
+  function draw() {
+    if (!document.hidden) {
+      ctx.clearRect(0, 0, vw, vh);
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        var sz = getNaturalSize(p.w, p.img);
+
+        p.x += p.vx + Math.sin(p.y * 0.012 + p.swayPhase) * 0.38;
+        p.y += p.vy;
+        p.rot += p.vr;
+
+        if (mode === 'petals' && p.y - sz.h / 2 > vh + 40) {
+          parts[i] = spawnParticle(false);
+          continue;
+        }
+        if (mode === 'balloons' && p.y + sz.h / 2 < -40) {
+          parts[i] = spawnParticle(false);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        if (mode !== 'balloons') ctx.rotate(p.rot);
+        ctx.globalAlpha = alpha;
+
+        if (p.img && p.img.complete && p.img.naturalWidth > 0) {
+          ctx.drawImage(p.img, -sz.w / 2, -sz.h / 2, sz.w, sz.h);
+        } else if (mode === 'balloons') {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.ellipse(0, -sz.h * 0.12, sz.w * 0.42, sz.h * 0.36, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(120,100,90,0.48)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(0, sz.h * 0.24);
+          ctx.quadraticCurveTo(sz.w * 0.1, sz.h * 0.45, -sz.w * 0.04, sz.h * 0.5);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, sz.w * 0.48, sz.w * 0.25, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+
+  if (rawUrls.length) {
+    var pending = rawUrls.length;
+    var doneOne = function() {
+      pending--;
+      if (pending <= 0) startAnimation();
+    };
+    rawUrls.forEach(function(src) {
+      var img = new Image();
+      img.onload = doneOne;
+      img.onerror = doneOne;
+      img.src = src;
+      loadedImgs.push(img);
+    });
+    setTimeout(startAnimation, 2200);
+  } else {
+    startAnimation();
+  }
+})();
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 03: GPU-ACCELERATED PAPER-CUT PARALLAX -->
+    <b:widget id='HTML203' locked='false' title='03. Multi-Layer Paper-Cut Parallax (Shadowbox)' type='HTML' version='2' visible='false'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 03: GPU-ACCELERATED PAPER-CUT PARALLAX (ZERO-JUMP + MULTIPLY)
+-->
+<style>
+  :root {
+    --sb-layer-1: none;
+    --sb-layer-2: none;
+    --sb-layer-3: url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrhuvX0IPt0KoU0EZawEqJtXfP7DYgos_KBYV2fU3WXkiESRryjiipox-VFGqz0k6Lbaslf3WtsTEdt5G0wDVssF24j47dvTcLfyAInruX_xnPzfVQDt2g3XMWkI2GtJavEHkThqUzgbdmRKNLpacIuHS9RuVvfG1KIHV1Px4ty-r9-OhC_G0zI6uUJyA/s1600/papercut1sml.png");
+    --sb-l1-mobile: 96px;
+    --sb-l2-mobile: 72px;
+    --sb-l3-mobile: 56px;
+    --sb-l1-desktop: 195px;
+    --sb-l2-desktop: 145px;
+    --sb-l3-desktop: 110px;
+    --sb-mobile-offset: -8px;
+    --sb-desktop-offset: 0px;
+    --sb-shadow-x: 5px;
+    --sb-shadow-y: 7px;
+    --sb-shadow-blur: 5px;
+    --sb-shadow-color: rgba(110, 68, 48, 0.45);
+  }
+
+  .sb-stage {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 100lvh;
+    min-height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .sb-stage-back { z-index: 1; }
+  .sb-stage-front-shadow { z-index: 17; mix-blend-mode: multiply; }
+  .sb-stage-front { z-index: 18; }
+
+  .sb-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .sb-side {
+    position: absolute;
+    top: 0;
+    height: 220vh;
+    background-repeat: repeat-y;
+    background-size: 100% auto;
+    background-position: left top;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .sb-side.left { left: var(--sb-mobile-offset); transform: translate3d(0, 0, 0); }
+  .sb-side.right { right: var(--sb-mobile-offset); transform: translate3d(0, 0, 0) scaleX(-1); }
+
+  .sb-l1 .sb-side { background-image: var(--sb-layer-1); width: var(--sb-l1-mobile); opacity: 0.58; }
+  .sb-l2 .sb-side { background-image: var(--sb-layer-2); width: var(--sb-l2-mobile); opacity: 0.85; }
+
+  .sb-l3-shadow .sb-side {
+    background-image: var(--sb-layer-3);
+    width: var(--sb-l3-mobile);
+    filter: brightness(0) invert(1) drop-shadow(var(--sb-shadow-x) var(--sb-shadow-y) var(--sb-shadow-blur) var(--sb-shadow-color));
+  }
+
+  .sb-l3 .sb-side {
+    background-image: var(--sb-layer-3);
+    width: var(--sb-l3-mobile);
+    opacity: 1;
+  }
+
+  @media (min-width: 768px) {
+    .sb-side.left { left: var(--sb-desktop-offset); }
+    .sb-side.right { right: var(--sb-desktop-offset); }
+    .sb-l1 .sb-side { width: var(--sb-l1-desktop); }
+    .sb-l2 .sb-side { width: var(--sb-l2-desktop); }
+    .sb-l3-shadow .sb-side,
+    .sb-l3 .sb-side { width: var(--sb-l3-desktop); }
+  }
+</style>
+
+<div class="sb-stage sb-stage-back" aria-hidden="true">
+  <div class="sb-layer sb-l1" data-parallax-speed="0.12"><div class="sb-side left"></div><div class="sb-side right"></div></div>
+  <div class="sb-layer sb-l2" data-parallax-speed="0.28"><div class="sb-side left"></div><div class="sb-side right"></div></div>
+</div>
+
+<div class="sb-stage sb-stage-front-shadow" aria-hidden="true">
+  <div class="sb-layer sb-l3-shadow" data-parallax-speed="0.45"><div class="sb-side left"></div><div class="sb-side right"></div></div>
+</div>
+
+<div class="sb-stage sb-stage-front" aria-hidden="true">
+  <div class="sb-layer sb-l3" data-parallax-speed="0.45"><div class="sb-side left"></div><div class="sb-side right"></div></div>
+</div>
+
+<script>
+(function() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var layerEls = document.querySelectorAll('.sb-layer[data-parallax-speed]');
+  if (!layerEls.length) return;
+
+  var activeEntries = [];
+
+  function extractUrl(bgValue) {
+    if (!bgValue || bgValue === 'none') return '';
+    var idx = bgValue.indexOf('url(');
+    if (idx === -1) return '';
+    var end = bgValue.lastIndexOf(')');
+    if (end === -1) return '';
+    return bgValue.slice(idx + 4, end).trim().replace(/^["']|["']$/g, '');
+  }
+
+  function layoutEntry(entry) {
+    var w = Math.round(entry.left.offsetWidth);
+    if (w <= 0) return;
+    var tileH = Math.max(40, Math.round(w * entry.ratio));
+    entry.tileH = tileH;
+    var safeHeight = Math.max(window.innerHeight, window.screen ? window.screen.height : 900) + tileH + 180;
+
+    [entry.left, entry.right].forEach(function(side) {
+      side.style.backgroundSize = w + 'px ' + tileH + 'px';
+      side.style.height = safeHeight + 'px';
+    });
+  }
+
+  function renderParallax() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    for (var i = 0; i < activeEntries.length; i++) {
+      var e = activeEntries[i];
+      if (!e.tileH) continue;
+      var wrapped = (((y * e.speed) % e.tileH) + e.tileH) % e.tileH;
+      var offset = -wrapped;
+      e.left.style.transform = 'translate3d(0, ' + offset.toFixed(2) + 'px, 0)';
+      e.right.style.transform = 'translate3d(0, ' + offset.toFixed(2) + 'px, 0) scaleX(-1)';
+    }
+  }
+
+  layerEls.forEach(function(layerEl) {
+    var left = layerEl.querySelector('.sb-side.left');
+    var right = layerEl.querySelector('.sb-side.right');
+    if (!left || !right) return;
+
+    var bgUrl = extractUrl(window.getComputedStyle(left).backgroundImage);
+    if (!bgUrl) {
+      layerEl.style.display = 'none';
+      return;
+    }
+
+    var entry = {
+      left: left,
+      right: right,
+      speed: parseFloat(layerEl.dataset.parallaxSpeed || '0.45'),
+      ratio: 4,
+      tileH: 0
+    };
+    activeEntries.push(entry);
+    layoutEntry(entry);
+
+    var probe = new Image();
+    probe.onload = function() {
+      if (probe.naturalWidth > 0) {
+        entry.ratio = probe.naturalHeight / probe.naturalWidth;
+        layoutEntry(entry);
+        renderParallax();
+      }
+    };
+    probe.src = bgUrl;
+  });
+
+  if (!activeEntries.length) return;
+
+  var ticking = false;
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(function() {
+        renderParallax();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var lastWidth = window.innerWidth;
+  window.addEventListener('resize', function() {
+    if (window.innerWidth !== lastWidth) {
+      lastWidth = window.innerWidth;
+      activeEntries.forEach(layoutEntry);
+      renderParallax();
+    }
+  });
+
+  renderParallax();
+})();
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 04: 3-ZONE ARTICULATED PHYSICS HANGINGS -->
+    <b:widget id='HTML204' locked='false' title='04. Top Hangings &amp; Repeatable Garland (Zoned Physics)' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 04: 3-ZONE ARTICULATED PHYSICS HANGINGS & REPEATABLE GARLAND
+-->
+<style>
+  #hangings-wrap {
+    position: fixed; top: -50px; left: 0; right: 0; z-index: 40;
+    pointer-events: none; overflow: visible;
+  }
+  #garland-row {
+    position: absolute; top: -50px; left: 0; right: 0;
+    display: flex; justify-content: center; align-items: flex-start;
+    overflow: hidden; pointer-events: none;
+  }
+  #main-hangings-row {
+    position: relative; z-index: 2;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 0 3vw; pointer-events: none;
+  }
+  .hang-slot {
+    position: relative; flex-shrink: 0;
+    overflow: visible; pointer-events: none;
+  }
+  .zoned-hang {
+    display: block; pointer-events: none;
+    will-change: contents;
+  }
+</style>
+
+<div id="hangings-wrap" data-wind="0.3" data-scroll-bounce="0.5" data-max-stretch="26" data-debug="false">
+
+  <div id="garland-row"
+    data-enable="false"
+    data-item-width="56"
+    data-item-height=""
+    data-gap="4"
+    data-cord-end="50"
+    data-rigid-end="78"
+    data-cord-share="85"
+    data-imgs="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKxrKpxnupsKTIJI6_DMiCR7CrkC0AMBVtrXoE6LEkvc6cYV-af4nD6x2HCkztQBFa_KfsZWQbSSlWit2v7Btmqx14vH6odoTYR7fspeaCy9TSEXtZDNtDd8b5tscneXbNM8ewgaXKfO2Li8jnSEq57pnwAyfLndFV3-on8e1HSCuuohD2aHV1CdZkBOU/s1600/floralhanging.png, https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-Q_4VFfF0mOU9Je3_3LLlA_ydgxd0x5ufRTA1GcUYEwIdJ3piNcD7iKVxxVqROS3RS7cnVV9KeAw7-l7taTOQOkrQjeGjItTLR-4dlMP3zCpEn3Tq5kojH_CuU6aVs6pTsmxpq3_p1vtmQHW7aQJkwhx5UPGCgX18ArUtLYi-T5AVWaymPVBuMxRmvDc/s1600/floralhanging2.png">
+  </div>
+
+  <div id="main-hangings-row">
+    <div class="hang-slot">
+      <canvas class="zoned-hang" data-w="86" data-h="" data-cord-end="48" data-rigid-end="73" data-cord-share="85"
+        data-src=""></canvas>
+    </div>
+
+    <div class="hang-slot">
+      <canvas class="zoned-hang" data-w="98" data-h="" data-cord-end="50" data-rigid-end="82" data-cord-share="85"
+        data-src=""></canvas>
+    </div>
+
+    <div class="hang-slot">
+      <canvas class="zoned-hang" data-w="80" data-h="" data-cord-end="46" data-rigid-end="68" data-cord-share="70"
+        data-src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKxrKpxnupsKTIJI6_DMiCR7CrkC0AMBVtrXoE6LEkvc6cYV-af4nD6x2HCkztQBFa_KfsZWQbSSlWit2v7Btmqx14vH6odoTYR7fspeaCy9TSEXtZDNtDd8b5tscneXbNM8ewgaXKfO2Li8jnSEq57pnwAyfLndFV3-on8e1HSCuuohD2aHV1CdZkBOU/s1600/floralhanging.png"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var wrap = document.getElementById('hangings-wrap');
+  var garlandRow = document.getElementById('garland-row');
+  var mainRow = document.getElementById('main-hangings-row');
+  if (!wrap) return;
+
+  var windScale = parseFloat(wrap.dataset.wind || '1.0');
+  var scrollScale = parseFloat(wrap.dataset.scrollBounce || '1.0');
+  var maxStretch = parseFloat(wrap.dataset.maxStretch || '26');
+  var debugMode = wrap.dataset.debug === 'true';
+  var items = [];
+
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+  function sizeCanvas(item, naturalRatio) {
+    var h = item.explicitH || Math.round(item.w * naturalRatio);
+    item.h = h;
+    item.padX = Math.round(Math.max(item.w * 0.75, h * 0.42));
+    item.cw = item.w + item.padX * 2;
+    item.ch = h + maxStretch + 34;
+    item.cx = item.cw / 2;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    item.el.width = Math.round(item.cw * dpr);
+    item.el.height = Math.round(item.ch * dpr);
+    item.el.style.width = item.cw + 'px';
+    item.el.style.height = item.ch + 'px';
+    item.el.style.marginLeft = (-item.padX) + 'px';
+    if (item.slot) item.slot.style.width = item.w + 'px';
+    item.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initItem(cvs, slot, idx) {
+    var w = parseFloat(cvs.dataset.w || '64');
+    var explicitH = cvs.dataset.h ? parseFloat(cvs.dataset.h) : 0;
+    var cordEnd = clamp(parseFloat(cvs.dataset.cordEnd || '50'), 5, 92) / 100;
+    var rigidEnd = clamp(parseFloat(cvs.dataset.rigidEnd || '78'), cordEnd * 100 + 4, 100) / 100;
+    var cordShare = clamp(parseFloat(cvs.dataset.cordShare || '85'), 0, 100) / 100;
+
+    var ctx = cvs.getContext('2d');
+    var img = new Image();
+
+    var item = {
+      el: cvs, slot: slot, ctx: ctx, img: img,
+      w: w, explicitH: explicitH, h: explicitH || Math.round(w * 1.8),
+      padX: 40, cw: w + 80, ch: 220, cx: w / 2 + 40,
+      cordEnd: cordEnd, rigidEnd: rigidEnd, cordShare: cordShare,
+      a1: (idx % 2 === 0 ? 0.05 : -0.05), v1: 0,
+      a2: (idx % 2 === 0 ? 0.06 : -0.06), v2: 0,
+      a3: (idx % 2 === 0 ? 0.07 : -0.07), v3: 0,
+      stretch: 0, sVel: 0,
+      phase: idx * 1.47 + (idx % 3) * 0.8,
+      lastHit: 0
+    };
+
+    sizeCanvas(item, 1.8);
+    img.onload = function() {
+      if (img.naturalWidth > 0) {
+        sizeCanvas(item, img.naturalHeight / img.naturalWidth);
+      }
+    };
+    img.src = cvs.dataset.src || '';
+    items.push(item);
+  }
+
+  if (garlandRow && garlandRow.dataset.enable === 'true') {
+    var urls = (garlandRow.dataset.imgs || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+    var gw = parseFloat(garlandRow.dataset.itemWidth || '56');
+    var gh = garlandRow.dataset.itemHeight || '';
+    var gap = parseFloat(garlandRow.dataset.gap || '4');
+    var step = Math.max(18, gw + gap);
+    var total = Math.ceil((window.innerWidth + gw * 2) / step);
+    garlandRow.style.gap = gap + 'px';
+    if (urls.length) {
+      for (var i = 0; i < total; i++) {
+        var slot = document.createElement('div');
+        slot.className = 'hang-slot';
+        var c = document.createElement('canvas');
+        c.className = 'zoned-hang';
+        c.dataset.w = gw;
+        if (gh) c.dataset.h = gh;
+        c.dataset.cordEnd = garlandRow.dataset.cordEnd || '55';
+        c.dataset.rigidEnd = garlandRow.dataset.rigidEnd || '80';
+        c.dataset.cordShare = garlandRow.dataset.cordShare || '85';
+        c.dataset.src = urls[i % urls.length];
+        slot.appendChild(c);
+        garlandRow.appendChild(slot);
+        initItem(c, slot, i);
+      }
+    }
+  }
+
+  if (mainRow) {
+    mainRow.querySelectorAll('.hang-slot').forEach(function(slot, i) {
+      var c = slot.querySelector('.zoned-hang');
+      if (c) initItem(c, slot, i + 25);
+    });
+  }
+
+  var lastScrollY = window.scrollY;
+  var lastScrollVel = 0;
+  window.addEventListener('scroll', function() {
+    if (scrollScale <= 0) return;
+    var curY = window.scrollY;
+    var vel = clamp(curY - lastScrollY, -60, 60);
+    var accel = vel - lastScrollVel;
+    lastScrollY = curY;
+    lastScrollVel = vel;
+
+    for (var i = 0; i < items.length; i++) {
+      var p = items[i];
+      p.sVel += clamp(accel * 0.085 * scrollScale, -3.2, 3.2);
+      var sideDir = (i % 2 === 0 ? 1 : -1);
+      p.v1 += clamp(vel * 0.00055 * scrollScale, -0.018, 0.018) * sideDir;
+      p.v3 += clamp(vel * 0.0009 * scrollScale, -0.028, 0.028) * sideDir;
+    }
+  }, { passive: true });
+
+  var lastPX = 0, lastPY = 0;
+  function interact(cx, cy, vx, vy, isTap) {
+    var now = Date.now();
+    for (var i = 0; i < items.length; i++) {
+      var p = items[i];
+      var host = p.slot || p.el;
+      var r = host.getBoundingClientRect();
+      if (cx >= r.left - 12 && cx <= r.right + 12 && cy >= r.top && cy <= r.top + p.h + 24) {
+        if (!isTap && now - p.lastHit < 90) continue;
+        p.lastHit = now;
+        var push = isTap ? ((cx < r.left + r.width / 2 ? -1 : 1) * 0.075) : clamp(-vx * 0.0038, -0.09, 0.09);
+        p.v1 += push * 0.85;
+        p.v2 += push * 1.15;
+        p.v3 += push * 1.45;
+        p.sVel += isTap ? 5.2 : clamp(Math.abs(vy) * 0.18 + Math.abs(vx) * 0.08, 0.8, 4.2);
+      }
+    }
+  }
+  window.addEventListener('pointermove', function(e) {
+    var vx = e.clientX - lastPX, vy = e.clientY - lastPY;
+    lastPX = e.clientX; lastPY = e.clientY;
+    if (e.clientY < 320 && (Math.abs(vx) > 1 || Math.abs(vy) > 1)) {
+      interact(e.clientX, e.clientY, vx, vy, false);
+    }
+  }, { passive: true });
+  window.addEventListener('pointerdown', function(e) {
+    lastPX = e.clientX; lastPY = e.clientY;
+    if (e.clientY < 320) interact(e.clientX, e.clientY, 0, 12, true);
+  }, { passive: true });
+
+  var lastTime = performance.now();
+  var t = 0;
+
+  function drawFrame(now) {
+    var dt = clamp((now - lastTime) / 16.667, 0.25, 2.0);
+    lastTime = now;
+
+    if (!document.hidden) {
+      t += 0.018 * dt;
+
+      for (var i = 0; i < items.length; i++) {
+        var p = items[i];
+
+        var gust = (
+          Math.sin(t * 0.85 + p.phase) * 0.55 +
+          Math.sin(t * 1.87 + p.phase * 1.6) * 0.30 +
+          Math.sin(t * 3.13 + p.phase * 0.7) * 0.15
+        ) * 0.0026 * windScale;
+
+        var lenFactor = clamp(150 / Math.max(80, p.h), 0.72, 1.35);
+
+        var acc1 = (-0.021 * lenFactor * Math.sin(p.a1)) + (0.008 * (p.a2 - p.a1)) + gust;
+        p.v1 = (p.v1 + acc1 * dt) * Math.pow(0.976, dt);
+        p.a1 = clamp(p.a1 + p.v1 * dt, -0.58, 0.58);
+
+        var acc2 = (-0.026 * Math.sin(p.a2)) - (0.058 * (p.a2 - p.a1)) - (0.36 * acc1) + gust * 0.65;
+        p.v2 = (p.v2 + acc2 * dt) * Math.pow(0.966, dt);
+        p.a2 = clamp(p.a2 + p.v2 * dt, -0.78, 0.78);
+
+        var acc3 = (-0.030 * Math.sin(p.a3)) - (0.046 * (p.a3 - p.a2)) - (0.58 * acc2) + gust * 1.55;
+        p.v3 = (p.v3 + acc3 * dt) * Math.pow(0.952, dt);
+        p.a3 = clamp(p.a3 + p.v3 * dt, -1.05, 1.05);
+
+        var centrifugal = Math.min(2.0, (p.v1 * p.v1) * 28);
+        var sAcc = -0.088 * (p.stretch - centrifugal);
+        p.sVel = (p.sVel + sAcc * dt) * Math.pow(0.895, dt);
+        p.stretch = clamp(p.stretch + p.sVel * dt, -10, maxStretch);
+
+        if (!p.img.complete || p.img.naturalWidth === 0) continue;
+
+        var ctx = p.ctx;
+        var sw = p.img.naturalWidth, sh = p.img.naturalHeight;
+        var s1 = sh * p.cordEnd;
+        var s2 = sh * p.rigidEnd;
+
+        var baseH1 = p.h * p.cordEnd;
+        var baseH2 = p.h * (p.rigidEnd - p.cordEnd);
+        var baseH3 = p.h * (1 - p.rigidEnd);
+
+        var L1 = Math.max(4, baseH1 + p.stretch * p.cordShare);
+        var L2 = baseH2;
+        var L3 = Math.max(1, baseH3 + p.stretch * (1 - p.cordShare));
+
+        ctx.clearRect(0, 0, p.cw, p.ch);
+
+        var curX = p.cx;
+        var curY = 0;
+
+        if (s1 > 0) {
+          var N1 = 10;
+          var sh1 = s1 / N1;
+          var dh1 = L1 / N1;
+          for (var k = 0; k < N1; k++) {
+            var f1 = (k + 0.5) / N1;
+            var ang1 = p.a1 * (0.68 + 0.52 * f1);
+            ctx.save();
+            ctx.translate(curX, curY);
+            ctx.rotate(ang1);
+            ctx.drawImage(p.img, 0, k * sh1, sw, sh1, -p.w / 2, -0.5, p.w, dh1 + 1.3);
+            ctx.restore();
+            curX += -Math.sin(ang1) * dh1;
+            curY += Math.cos(ang1) * dh1;
+          }
+        }
+
+        if (debugMode) {
+          ctx.save(); ctx.strokeStyle = '#18a558'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(curX - p.w/2, curY); ctx.lineTo(curX + p.w/2, curY); ctx.stroke();
+          ctx.restore();
+        }
+
+        if (s2 > s1) {
+          ctx.save();
+          ctx.translate(curX, curY);
+          ctx.rotate(p.a2);
+          ctx.drawImage(p.img, 0, s1, sw, s2 - s1, -p.w / 2, -0.8, p.w, L2 + 1.6);
+          ctx.restore();
+          curX += -Math.sin(p.a2) * L2;
+          curY += Math.cos(p.a2) * L2;
+        }
+
+        if (debugMode) {
+          ctx.save(); ctx.strokeStyle = '#d93025'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(curX - p.w/2, curY); ctx.lineTo(curX + p.w/2, curY); ctx.stroke();
+          ctx.restore();
+        }
+
+        if (sh > s2 && L3 > 1) {
+          var N3 = 8;
+          var sh3 = (sh - s2) / N3;
+          var dh3 = L3 / N3;
+          for (var m = 0; m < N3; m++) {
+            var f3 = (m + 0.5) / N3;
+            var ang3 = p.a2 + (p.a3 - p.a2) * f3;
+            ctx.save();
+            ctx.translate(curX, curY);
+            ctx.rotate(ang3);
+            ctx.drawImage(p.img, 0, s2 + m * sh3, sw, sh3, -p.w / 2, -0.5, p.w, dh3 + 1.3);
+            ctx.restore();
+            curX += -Math.sin(ang3) * dh3;
+            curY += Math.cos(ang3) * dh3;
+          }
+        }
+      }
+    }
+    requestAnimationFrame(drawFrame);
+  }
+  requestAnimationFrame(drawFrame);
+})();
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 05: BACKGROUND MUSIC TOGGLE -->
+    <b:widget id='HTML205' locked='false' title='05. Background Music Toggle' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 05: BACKGROUND MUSIC TOGGLE
+  Token: {{MUSIC_URL}}
+-->
+<style>
+  #music-fab {
+    position: fixed; right: 16px; bottom: 84px; z-index: 60;
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.45); background: var(--accent); color: #fff;
+    display: grid; place-items: center; cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.2); font-size: 1.15rem;
+  }
+  #music-fab.playing { animation: spinMusic 6s linear infinite; }
+  @keyframes spinMusic { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @media (min-width: 768px) { #music-fab { right: 24px; bottom: 26px; } }
+</style>
+
+<audio id="bg-music" loop preload="none">
+  <source src="{{MUSIC_URL}}" type="audio/mpeg" />
+</audio>
+<button id="music-fab" type="button" aria-label="Toggle Background Music" onclick="window.toggleMusic()">&#x266B;</button>
+
+<script>
+window.toggleMusic = function() {
+  var audio = document.getElementById('bg-music');
+  var fab = document.getElementById('music-fab');
+  if (!audio) return;
+  if (audio.paused) {
+    audio.play().then(function() { if (fab) fab.classList.add('playing'); }).catch(function() {});
+  } else {
+    audio.pause();
+    if (fab) fab.classList.remove('playing');
+  }
+};
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 06: WHATSAPP CONTACT BUTTON (SUBTLE SAGE GREEN) -->
+    <b:widget id='HTML206' locked='false' title='06. WhatsApp Contact Button' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 06: WHATSAPP CONTACT BUTTON
+  Tokens: {{WA_NUMBER}}, {{GROOM_NAME_ENC}}, {{BRIDE_NAME_ENC}}
+-->
+<style>
+  #wa-fab {
+    position: fixed; left: 16px; bottom: 84px; z-index: 60;
+    height: 48px; width: 48px; border-radius: 999px;
+    background: #67826c; color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.45);
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    box-shadow: 0 8px 20px rgba(45, 38, 34, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-weight: 600; font-size: 0.85rem; line-height: 1; text-decoration: none;
+  }
+  #wa-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(45, 38, 34, 0.24); color: #ffffff !important; }
+  #wa-fab svg { width: 22px; height: 22px; fill: #ffffff; flex-shrink: 0; }
+  .wa-label { display: none; white-space: nowrap; }
+  @media (min-width: 768px) {
+    #wa-fab { left: 24px; bottom: 26px; width: auto; padding: 0 18px 0 14px; }
+    .wa-label { display: inline; }
+  }
+</style>
+
+<a id="wa-fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+   href="https://wa.me/{{WA_NUMBER}}?text=Hello!%20I%20have%20a%20question%20regarding%20{{GROOM_NAME_ENC}}%20%26%20{{BRIDE_NAME_ENC}}'s%20wedding.">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.01 3C8.84 3 3 8.83 3 16c0 2.29.6 4.53 1.74 6.5L3 29l6.67-1.75A12.94 12.94 0 0 0 16.01 29C23.18 29 29 23.17 29 16S23.18 3 16.01 3zm7.58 18.37c-.32.9-1.88 1.72-2.6 1.83-.68.1-1.55.15-2.5-.16-.58-.19-1.33-.44-2.29-.86-4.03-1.74-6.66-5.82-6.86-6.09-.2-.27-1.64-2.18-1.64-4.16 0-1.98 1.03-2.95 1.4-3.35.37-.4.8-.5 1.07-.5.27 0 .54 0 .77.01.25.01.58-.09.91.7.34.81 1.15 2.8 1.25 3 .1.2.17.44.03.71-.13.27-.2.44-.4.67-.2.23-.42.52-.6.7-.2.2-.41.42-.18.82.23.4 1.04 1.71 2.23 2.77 1.53 1.36 2.82 1.78 3.22 1.98.4.2.63.17.87-.1.23-.27 1.01-1.18 1.28-1.58.27-.4.54-.34.91-.2.37.13 2.35 1.11 2.75 1.31.4.2.67.3.77.47.1.17.1.98-.22 1.88z"/></svg>
+  <span class="wa-label">WhatsApp Us</span>
+</a>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 07: LIVE ANNOUNCEMENT BANNER -->
+    <b:widget id='HTML207' locked='false' title='07. Live Announcement Banner' type='HTML' version='2' visible='false'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<style>
+  .announce-bar { position: relative; z-index: 45; background: var(--accent); color: #fff; text-align: center; font-size: 0.85rem; padding: 0.5rem 1rem; }
+</style>
+<div class="announce-bar">
+  &#x2728; <strong>Live Update:</strong> {{ANNOUNCEMENT_TEXT}}
+</div>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+  </b:section>
+
+  <!-- =================================================================
+       LAYOUT ZONE 2: MAIN WEDDING INVITATION SECTIONS
+       ================================================================= -->
+  <b:section id='v3-sections' name='2. Main Wedding Invitation Sections' showaddelement='yes'>
+
+    <!-- WIDGET 08: HERO SECTION -->
+    <b:widget id='HTML208' locked='false' title='08. Hero Section (100vh First Screen)' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 08: HERO SECTION
+  Tokens: {{HERO_PHOTO_URL}}, {{GROOM_NAME}}, {{BRIDE_NAME}},
+          {{WEDDING_DATE_TEXT}}, {{CITY_TEXT}}, {{COUNTDOWN_ISO}}
+-->
+<style>
+  .w-hero {
+    min-height: 100svh; height: 100dvh; max-height: 100dvh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem 1.25rem; text-align: center;
+  }
+  .hero-frame {
+    position: relative; z-index: 3; width: 100%; max-width: 560px; max-height: 91dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+    gap: clamp(0.4rem, 1.4vh, 0.95rem);
+    padding: clamp(0.95rem, 2.5vh, 1.9rem) 1.25rem;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(197, 155, 95, 0.45); border-radius: 26px; box-shadow: var(--shadow);
+  }
+  .hero-photo {
+    width: clamp(104px, 23vh, 195px); height: clamp(104px, 23vh, 195px);
+    border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); padding: 4px; background: #fff;
+  }
+  .hero-names { font-size: clamp(2rem, 7vw, 3.5rem); color: var(--accent); margin: 0; }
+  .hero-date { font-size: clamp(0.88rem, 2.5vw, 1.04rem); color: var(--muted); margin: 0; font-weight: 500; }
+  .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; width: 100%; max-width: 340px; }
+  .cd-box { background: var(--bg); border: 1px solid rgba(197, 155, 95, 0.35); border-radius: 12px; padding: 0.38rem 0.25rem; }
+  .cd-num { display: block; font-family: var(--font-serif); font-size: clamp(1.2rem, 3.4vh, 1.65rem); font-weight: 700; color: var(--accent); line-height: 1; }
+  .cd-lbl { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+</style>
+
+<section id="hero" class="w-section w-hero"
+  data-corner-tl="https://www.svgrepo.com/show/400249/hibiscus.svg"
+  data-corner-tr="https://www.svgrepo.com/show/400249/hibiscus.svg"
+  data-corner-bl=""
+  data-corner-br=""
+  data-bg-video="https://videos.pexels.com/video-files/25752163/11906321_2560_1440_50fps.mp4"
+  data-bg-texture="">
+  <div class="hero-frame">
+    <p class="w-kicker" style="margin:0;">With the Blessings of the Almighty</p>
+    <img class="hero-photo" src="{{HERO_PHOTO_URL}}" alt="{{GROOM_NAME}} and {{BRIDE_NAME}}" />
+    <div>
+      <h1 class="hero-names">{{GROOM_NAME}} &amp; {{BRIDE_NAME}}</h1>
+      <p class="hero-date">{{WEDDING_DATE_TEXT}} &bull; {{CITY_TEXT}}</p>
+    </div>
+    <div id="hero-countdown" class="countdown-grid" data-countdown="{{COUNTDOWN_ISO}}">
+      <div class="cd-box"><span class="cd-num" data-cd="d">00</span><span class="cd-lbl">Days</span></div>
+      <div class="cd-box"><span class="cd-num" data-cd="h">00</span><span class="cd-lbl">Hours</span></div>
+      <div class="cd-box"><span class="cd-num" data-cd="m">00</span><span class="cd-lbl">Mins</span></div>
+      <div class="cd-box"><span class="cd-num" data-cd="s">00</span><span class="cd-lbl">Secs</span></div>
+    </div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;">
+      <a class="w-btn w-btn-sm" href="#rsvp">RSVP Now</a>
+      <a class="w-btn w-btn-outline w-btn-sm" href="#events">View Schedule</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  var cdEl = document.getElementById('hero-countdown');
+  if (!cdEl) return;
+  var target = new Date(cdEl.dataset.countdown).getTime();
+  function tick() {
+    var diff = Math.max(0, target - Date.now());
+    var vals = {
+      d: Math.floor(diff / 86400000),
+      h: Math.floor((diff / 3600000) % 24),
+      m: Math.floor((diff / 60000) % 60),
+      s: Math.floor((diff / 1000) % 60)
+    };
+    Object.keys(vals).forEach(function(k) {
+      var n = cdEl.querySelector('[data-cd="' + k + '"]');
+      if (n) n.textContent = String(vals[k]).padStart(2, '0');
+    });
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 09: WELCOME NOTE, FAMILY & WHATSAPP SHARE -->
+    <b:widget id='HTML209' locked='false' title='09. Welcome Note, Family &amp; WhatsApp Share' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 09: WELCOME NOTE, FAMILY HOSTS, HASHTAG & WHATSAPP SHARE
+  Tokens: {{GROOM_PARENTS}}, {{BRIDE_PARENTS}}, {{GROOM_NAME}},
+          {{BRIDE_NAME}}, {{HASHTAG}}, {{WEDDING_DATE_SHORT}}
+-->
+<section id="welcome" class="w-section" data-corner-tl="" data-corner-tr="" data-corner-bl="" data-corner-br="" data-bg-texture="" data-bg-video="">
+  <div class="w-inner w-card" style="text-align:center;">
+    <p class="w-kicker">Together With Their Families</p>
+    <h2 class="w-title">We Invite You to Celebrate</h2>
+    <p><strong>{{GROOM_PARENTS}}</strong> joyfully invite you to the wedding of their son <strong>{{GROOM_NAME}}</strong> with <strong>{{BRIDE_NAME}}</strong>, daughter of <strong>{{BRIDE_PARENTS}}</strong>.</p>
+    <p style="font-style:italic;color:var(--muted);font-size:0.92rem;">In loving memory of our dear grandparents, who are forever in our hearts.</p>
+    <div style="margin-top:1.15rem;display:flex;gap:0.65rem;justify-content:center;flex-wrap:wrap;">
+      <button id="copy-hashtag-btn" class="w-btn w-btn-outline w-btn-sm" type="button" data-copy="{{HASHTAG}}">Copy {{HASHTAG}}</button>
+      <button id="share-wa-btn" class="w-btn w-btn-sm" type="button"
+        data-share-msg="With the blessings of our families, you are warmly invited to the wedding of {{GROOM_NAME}} &amp; {{BRIDE_NAME}} on {{WEDDING_DATE_SHORT}}! View schedule, venue maps &amp; RSVP here:">
+        Share Invite on WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  var copyBtn = document.getElementById('copy-hashtag-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function() {
+      var txt = copyBtn.dataset.copy || '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(function() {
+          var orig = copyBtn.textContent;
+          copyBtn.textContent = 'Copied \u2713';
+          setTimeout(function() { copyBtn.textContent = orig; }, 1800);
+        });
+      }
+    });
+  }
+  var shareBtn = document.getElementById('share-wa-btn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function() {
+      var msg = shareBtn.dataset.shareMsg || 'You are invited to our wedding!';
+      window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg + ' ' + window.location.href), '_blank', 'noopener');
+    });
+  }
+})();
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- DIVIDER 1 -->
+    <b:widget id='HTML1' locked='false' title='Divider 1' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<div class="w-overlap-divider" aria-hidden="true"
+  style="--div-w-mob: 270px; --div-w-desk: 460px; --div-shift-y: 0px; --div-pad: 0px;">
+  <img loading="lazy" decoding="async" alt=""
+    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhUpAMKp7h-UnBPjJfTjwVAZWv22aVhXtk0ZBUL0gS0azG25Ek7yr1_jFnfVrKmMOMWV3h2JydZCK62Yc1I20MiMlDARfELxbYzq_lgLFboYnZFpYPmCkr2AZlTeMO_xOfDp-rF9hOxEPT7xZI93y9wEUDTFA5nQ0g3RxaKVaryYYHmfmvLUv4tQNeMwbk/s1600/divider1sml.png" />
+</div>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 10: EVENTS & CELEBRATIONS -->
+    <b:widget id='HTML210' locked='false' title='10. Events &amp; Celebrations (Addable Cards)' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 10: ADDABLE EVENTS & CELEBRATIONS
+  Main Event Tokens: {{WEDDING_DATE_TEXT}}, {{CEREMONY_TIME_TEXT}},
+                     {{VENUE_NAME}}, {{VENUE_ADDRESS}}, {{MAP_LINK}},
+                     {{GROOM_NAME_ENC}}, {{BRIDE_NAME_ENC}}, {{CALENDAR_DATES}}
+  Secondary Event Tokens: {{EVENT2_*}} and {{EVENT3_*}}
+-->
+<style>
+  .events-flex {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 1.15rem;
+  }
+  .event-card {
+    flex: 1 1 100%;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  @media (min-width: 680px) {
+    .event-card { flex: 0 1 calc(50% - 0.6rem); }
+    .event-card-main { flex: 1 1 100% !important; }
+  }
+  .event-card-main {
+    background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(250,242,230,0.95));
+    border: 2px solid var(--gold);
+    text-align: center;
+  }
+  .event-card-main .w-kicker { text-align: center !important; }
+  .event-card-main .swatch-row, .event-card-main .event-actions { justify-content: center; }
+  .event-venue-line { font-size: 0.88rem; color: var(--text); margin: 0.35rem 0; }
+  .swatch-row { display: flex; gap: 0.45rem; align-items: center; margin-top: 0.55rem; flex-wrap: wrap; }
+  .swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.16); }
+  .event-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: auto; padding-top: 1.1rem; }
+  .btn-ico {
+    width: 15px; height: 15px; fill: none; stroke: currentColor;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+  }
+</style>
+
+<section id="events" class="w-section" data-corner-tl="" data-corner-tr="" data-corner-bl="" data-corner-br="" data-bg-texture="" data-bg-video="">
+  <div class="w-inner">
+    <p class="w-kicker">Wedding Itinerary</p>
+    <h2 class="w-title">Events &amp; Celebrations</h2>
+
+    <div class="events-flex">
+
+      <!-- MAIN EVENT CARD -->
+      <article class="w-card event-card event-card-main">
+        <div>
+          <p class="w-kicker">&#x2605; Main Ceremony &bull; {{WEDDING_DATE_TEXT}} &bull; {{CEREMONY_TIME_TEXT}}</p>
+          <h3 style="font-size:clamp(1.65rem,4vw,2.2rem);color:var(--accent);">{{MAIN_EVENT_TITLE}}</h3>
+          <p class="event-venue-line"><strong>{{VENUE_NAME}}</strong>, {{VENUE_ADDRESS}}</p>
+          <p style="color:var(--muted);font-size:0.93rem;">{{MAIN_EVENT_DESC}}</p>
+          <p style="font-size:0.86rem;"><strong>Attire:</strong> {{MAIN_EVENT_ATTIRE}}</p>
+          <div class="swatch-row">
+            <span class="swatch" style="background:#faf6f0;" title="Ivory"></span>
+            <span class="swatch" style="background:#c59b5f;" title="Gold"></span>
+            <span class="swatch" style="background:#8e4a3b;" title="Maroon"></span>
+          </div>
+        </div>
+        <div class="event-actions">
+          <button class="w-btn w-btn-sm" type="button" data-open-venue="v-ceremony">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3-6-3z M9 4v13 M15 7v13"/></svg>
+            View Map &amp; Info
+          </button>
+          <a class="w-btn w-btn-outline w-btn-sm" target="_blank" rel="noopener" href="{{MAP_LINK}}">Directions</a>
+          <a class="w-btn w-btn-outline w-btn-sm" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{GROOM_NAME_ENC}}+%26+{{BRIDE_NAME_ENC}}+Wedding&amp;dates={{CALENDAR_DATES}}">+ Calendar</a>
+        </div>
+      </article>
+
+      <!-- SECONDARY EVENT 1 -->
+      <article class="w-card event-card">
+        <div>
+          <p class="w-kicker" style="text-align:left;">{{EVENT2_DATETIME}}</p>
+          <h3>{{EVENT2_TITLE}}</h3>
+          <p class="event-venue-line"><strong>{{EVENT2_VENUE_NAME}}</strong>, {{EVENT2_VENUE_ADDRESS}}</p>
+          <p style="color:var(--muted);font-size:0.9rem;">{{EVENT2_DESC}}</p>
+          <p style="font-size:0.85rem;"><strong>Attire:</strong> {{EVENT2_ATTIRE}}</p>
+          <div class="swatch-row">
+            <span class="swatch" style="background:#f4c430;" title="Marigold"></span>
+            <span class="swatch" style="background:#f9e79f;" title="Butter"></span>
+            <span class="swatch" style="background:#82b366;" title="Leaf Green"></span>
+          </div>
+        </div>
+        <div class="event-actions">
+          <button class="w-btn w-btn-sm" type="button" data-open-venue="v-haldi">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3-6-3z M9 4v13 M15 7v13"/></svg>
+            Map
+          </button>
+          <a class="w-btn w-btn-outline w-btn-sm" target="_blank" rel="noopener" href="{{EVENT2_MAP_LINK}}">Directions</a>
+          <a class="w-btn w-btn-outline w-btn-sm" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{GROOM_NAME_ENC}}+%26+{{BRIDE_NAME_ENC}}+{{EVENT2_TITLE_ENC}}&amp;dates={{EVENT2_CALENDAR_DATES}}">+ Calendar</a>
+        </div>
+      </article>
+
+      <!-- SECONDARY EVENT 2 -->
+      <article class="w-card event-card">
+        <div>
+          <p class="w-kicker" style="text-align:left;">{{EVENT3_DATETIME}}</p>
+          <h3>{{EVENT3_TITLE}}</h3>
+          <p class="event-venue-line"><strong>{{EVENT3_VENUE_NAME}}</strong>, {{EVENT3_VENUE_ADDRESS}}</p>
+          <p style="color:var(--muted);font-size:0.9rem;">{{EVENT3_DESC}}</p>
+          <p style="font-size:0.85rem;"><strong>Attire:</strong> {{EVENT3_ATTIRE}}</p>
+          <div class="swatch-row">
+            <span class="swatch" style="background:#f3d5d5;" title="Blush"></span>
+            <span class="swatch" style="background:#d9e4dd;" title="Sage"></span>
+            <span class="swatch" style="background:#f6e7c1;" title="Champagne"></span>
+          </div>
+        </div>
+        <div class="event-actions">
+          <button class="w-btn w-btn-sm" type="button" data-open-venue="v-sangeet">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3-6-3z M9 4v13 M15 7v13"/></svg>
+            Map
+          </button>
+          <a class="w-btn w-btn-outline w-btn-sm" target="_blank" rel="noopener" href="{{EVENT3_MAP_LINK}}">Directions</a>
+          <a class="w-btn w-btn-outline w-btn-sm" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{GROOM_NAME_ENC}}+%26+{{BRIDE_NAME_ENC}}+{{EVENT3_TITLE_ENC}}&amp;dates={{EVENT3_CALENDAR_DATES}}">+ Calendar</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  document.querySelectorAll('[data-open-venue]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id = btn.dataset.openVenue;
+      if (typeof window.selectVenueTab === 'function') window.selectVenueTab(id);
+      var vSec = document.getElementById('venue');
+      if (vSec) vSec.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+})();
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- DIVIDER 2 -->
+    <b:widget id='HTML6' locked='false' title='Divider 2' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<div class="w-overlap-divider" aria-hidden="true"
+  style="--div-w-mob: 270px; --div-w-desk: 460px; --div-shift-y: 0px; --div-pad: 0px;">
+  <img loading="lazy" decoding="async" alt=""
+    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhUpAMKp7h-UnBPjJfTjwVAZWv22aVhXtk0ZBUL0gS0azG25Ek7yr1_jFnfVrKmMOMWV3h2JydZCK62Yc1I20MiMlDARfELxbYzq_lgLFboYnZFpYPmCkr2AZlTeMO_xOfDp-rF9hOxEPT7xZI93y9wEUDTFA5nQ0g3RxaKVaryYYHmfmvLUv4tQNeMwbk/s1600/divider1sml.png" />
+</div>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 11: MULTI-VENUE MAP HUB, HOTELS & TRAVEL -->
+    <b:widget id='HTML211' locked='false' title='11. Multi-Venue Map Hub, Hotels &amp; Travel' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 11: MULTI-VENUE MAP HUB, HOTELS & TRAVEL
+  Tokens: {{VENUE_NAME}}, {{VENUE_ADDRESS}}, {{MAP_LINK}}, {{MAP_QUERY_ENC}},
+          {{EVENT2_*}}, {{EVENT3_*}}, {{HOTEL_INFO}}, {{TRAVEL_INFO}}
+-->
+<style>
+  .venue-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.1rem; }
+  .venue-tab {
+    padding: 0.5rem 1.05rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+    border: 1px solid rgba(142,74,59,0.35); background: rgba(255,255,255,0.82); color: var(--accent); cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .venue-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .venue-panel { display: none; }
+  .venue-panel.active { display: block; }
+  .map-embed { width: 100%; height: 230px; border: 0; border-radius: 14px; margin-top: 0.9rem; background: #eee; }
+</style>
+
+<section id="venue" class="w-section" data-corner-tl="" data-corner-tr="" data-corner-bl="" data-corner-br="" data-bg-texture="" data-bg-video="">
+  <div class="w-inner">
+    <p class="w-kicker">Getting There</p>
+    <h2 class="w-title">Venues &amp; Travel Guide</h2>
+
+    <div class="venue-tabs" role="tablist">
+      <button class="venue-tab active" type="button" data-venue-target="v-ceremony">Wedding Ceremony</button>
+      <button class="venue-tab" type="button" data-venue-target="v-haldi">{{EVENT2_TITLE}}</button>
+      <button class="venue-tab" type="button" data-venue-target="v-sangeet">{{EVENT3_TITLE}}</button>
+    </div>
+
+    <div class="w-card">
+      <!-- VENUE 1: MAIN CEREMONY -->
+      <div id="v-ceremony" class="venue-panel active">
+        <h3>{{VENUE_NAME}}</h3>
+        <p style="color:var(--muted);margin:0.3rem 0 0.85rem;">{{VENUE_ADDRESS}}<br/>{{VENUE_PARKING_NOTE}}</p>
+        <a class="w-btn w-btn-sm" target="_blank" rel="noopener" href="{{MAP_LINK}}">Open in Google Maps</a>
+        <iframe class="map-embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={{MAP_QUERY_ENC}}&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+      </div>
+
+      <!-- VENUE 2 -->
+      <div id="v-haldi" class="venue-panel">
+        <h3>{{EVENT2_VENUE_NAME}}</h3>
+        <p style="color:var(--muted);margin:0.3rem 0 0.85rem;">{{EVENT2_VENUE_ADDRESS}}</p>
+        <a class="w-btn w-btn-sm" target="_blank" rel="noopener" href="{{EVENT2_MAP_LINK}}">Open in Google Maps</a>
+        <iframe class="map-embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={{EVENT2_MAP_QUERY_ENC}}&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+      </div>
+
+      <!-- VENUE 3 -->
+      <div id="v-sangeet" class="venue-panel">
+        <h3>{{EVENT3_VENUE_NAME}}</h3>
+        <p style="color:var(--muted);margin:0.3rem 0 0.85rem;">{{EVENT3_VENUE_ADDRESS}}</p>
+        <a class="w-btn w-btn-sm" target="_blank" rel="noopener" href="{{EVENT3_MAP_LINK}}">Open in Google Maps</a>
+        <iframe class="map-embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={{EVENT3_MAP_QUERY_ENC}}&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+      </div>
+
+      <hr style="border:0;border-top:1px solid rgba(197,155,95,0.25);margin:1.35rem 0;"/>
+      <div class="grid-2" style="font-size:0.9rem;">
+        <div><strong>Stay &amp; Hotel Block:</strong><br/>{{HOTEL_INFO}}</div>
+        <div><strong>Transit &amp; Weather:</strong><br/>{{TRAVEL_INFO}}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  var tabs = document.querySelectorAll('.venue-tab');
+  window.selectVenueTab = function(targetId) {
+    var target = document.getElementById(targetId);
+    if (!target) return;
+    tabs.forEach(function(b) { b.classList.toggle('active', b.dataset.venueTarget === targetId); });
+    document.querySelectorAll('.venue-panel').forEach(function(p) { p.classList.toggle('active', p.id === targetId); });
+  };
+  tabs.forEach(function(btn) {
+    btn.addEventListener('click', function() { window.selectVenueTab(btn.dataset.venueTarget); });
+  });
+})();
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- DIVIDER 3 -->
+    <b:widget id='HTML2' locked='false' title='Divider 3' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<div class="w-overlap-divider" aria-hidden="true"
+  style="--div-w-mob: 270px; --div-w-desk: 460px; --div-shift-y: 0px; --div-pad: 0px;">
+  <img loading="lazy" decoding="async" alt=""
+    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuBnir-EVxwIhI5GEuQ_22KRa5ITh_dm6NIg7d_KfybPCMLB7tjG8HY796nlaRtXWoFxqT3Ou2U3qdtRRskdH5joWVFhaybBBSMlR8ErOF44H6wC0cd67KWZmZvKKa4lpxirFGCDw-yG7apPi0olATCaADyX__usa7e3FPd1OwU6EKjgSNpvIJyn6iyHI/s1600/divider2sml.png" />
+</div>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 12: OUR STORY TIMELINE -->
+    <b:widget id='HTML212' locked='false' title='12. Our Story Timeline' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<style>
+  .timeline { border-left: 2px solid var(--gold); padding-left: 1.25rem; margin-left: 0.5rem; }
+  .tl-item { position: relative; margin-bottom: 1.4rem; }
+  .tl-item::before { content: ""; position: absolute; left: -1.65rem; top: 0.35rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+</style>
+<section id="story" class="w-section" data-corner-tl="" data-corner-tr="" data-corner-bl="" data-corner-br="" data-bg-texture="" data-bg-video="">
+  <div class="w-inner">
+    <p class="w-kicker">How It Began</p>
+    <h2 class="w-title">Our Story</h2>
+    <div class="w-card">
+      <div class="timeline">
+        <div class="tl-item"><strong>{{STORY1_TITLE}}</strong><br/><span style="color:var(--muted);">{{STORY1_TEXT}}</span></div>
+        <div class="tl-item"><strong>{{STORY2_TITLE}}</strong><br/><span style="color:var(--muted);">{{STORY2_TEXT}}</span></div>
+        <div class="tl-item" style="margin-bottom:0;"><strong>{{STORY3_TITLE}}</strong><br/><span style="color:var(--muted);">{{STORY3_TEXT}}</span></div>
+      </div>
+    </div>
+  </div>
+</section>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- DIVIDER 4 -->
+    <b:widget id='HTML8' locked='false' title='Divider 4' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<div class="w-overlap-divider" aria-hidden="true"
+  style="--div-w-mob: 270px; --div-w-desk: 460px; --div-shift-y: 0px; --div-pad: 0px;">
+  <img loading="lazy" decoding="async" alt=""
+    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuBnir-EVxwIhI5GEuQ_22KRa5ITh_dm6NIg7d_KfybPCMLB7tjG8HY796nlaRtXWoFxqT3Ou2U3qdtRRskdH5joWVFhaybBBSMlR8ErOF44H6wC0cd67KWZmZvKKa4lpxirFGCDw-yG7apPi0olATCaADyX__usa7e3FPd1OwU6EKjgSNpvIJyn6iyHI/s1600/divider2sml.png" />
+</div>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 13: SWIPEABLE PHOTO GALLERY -->
+    <b:widget id='HTML213' locked='false' title='13. Swipeable Photo Gallery (Arrows + Dots)' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 13: SWIPEABLE PHOTO GALLERY
+  Tokens: {{GALLERY_IMG_1/2/3}}, {{GALLERY_CAP_1/2/3}}
+-->
+<style>
+  :root {
+    --arrow-opacity: 0.62;
+    --arrow-hover-opacity: 0.95;
+  }
+  .swipe-hint {
+    display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 auto 1rem;
+    padding: 0.38rem 0.95rem; background: rgba(142, 74, 59, 0.1); color: var(--accent);
+    border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+    animation: nudgeX 2.2s ease-in-out infinite;
+  }
+  @keyframes nudgeX { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+  .gallery-wrap { position: relative; }
+  .gallery-track {
+    display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; padding-bottom: 0.75rem;
+    scrollbar-width: none; scroll-behavior: smooth;
+  }
+  .gallery-track::-webkit-scrollbar { display: none; }
+  .gallery-slide {
+    flex: 0 0 82%; scroll-snap-align: center; border-radius: 16px;
+    overflow: hidden; background: #fff; box-shadow: var(--shadow);
+    border: 1px solid rgba(197, 155, 95, 0.25);
+  }
+  @media (min-width: 680px) { .gallery-slide { flex: 0 0 46%; } }
+  .gallery-slide img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .gallery-cap { padding: 0.65rem 0.9rem; font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+  .gal-arrow {
+    position: absolute; top: 44%; transform: translateY(-50%); z-index: 5;
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid rgba(197,155,95,0.45); background: rgba(255,255,255,0.88); color: var(--accent);
+    display: grid; place-items: center; cursor: pointer; font-size: 1.45rem; line-height: 1;
+    opacity: var(--arrow-opacity); transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+  }
+  .gal-arrow:hover { opacity: var(--arrow-hover-opacity); transform: translateY(-50%) scale(1.06); }
+  .gal-arrow.is-edge { opacity: 0.22; }
+  .gal-arrow.prev { left: 8px; }
+  .gal-arrow.next { right: 8px; }
+  .gal-arrow img { width: 28px; height: 28px; object-fit: contain; }
+
+  .gal-dots { display: flex; justify-content: center; gap: 0.45rem; margin-top: 0.4rem; }
+  .gal-dot { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: rgba(142,74,59,0.25); cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; }
+  .gal-dot.active { background: var(--accent); transform: scale(1.25); }
+</style>
+
+<section id="gallery" class="w-section" data-corner-tl="" data-corner-tr="" data-corner-bl="" data-corner-br="" data-bg-texture="" data-bg-video="">
+  <div class="w-inner" style="text-align:center;">
+    <p class="w-kicker">Captured Moments</p>
+    <h2 class="w-title">Photo Gallery</h2>
+    <div class="swipe-hint">&larr; Swipe or tap arrows to browse &rarr;</div>
+
+    <div id="gallery-wrap" class="gallery-wrap" data-prev-img="" data-next-img="">
+      <button class="gal-arrow prev" type="button" aria-label="Previous photo" data-dir="-1">&#x2039;</button>
+      <div id="gallery-track" class="gallery-track" aria-label="Wedding photo gallery">
+        <figure class="gallery-slide" style="margin:0;">
+          <img loading="lazy" decoding="async" src="{{GALLERY_IMG_1}}" alt="{{GALLERY_CAP_1}}" />
+          <figcaption class="gallery-cap">{{GALLERY_CAP_1}}</figcaption>
+        </figure>
+        <figure class="gallery-slide" style="margin:0;">
+          <img loading="lazy" decoding="async" src="{{GALLERY_IMG_2}}" alt="{{GALLERY_CAP_2}}" />
+          <figcaption class="gallery-cap">{{GALLERY_CAP_2}}</figcaption>
+        </figure>
+        <figure class="gallery-slide" style="margin:0;">
+          <img loading="lazy" decoding="async" src="{{GALLERY_IMG_3}}" alt="{{GALLERY_CAP_3}}" />
+          <figcaption class="gallery-cap">{{GALLERY_CAP_3}}</figcaption>
+        </figure>
+      </div>
+      <button class="gal-arrow next" type="button" aria-label="Next photo" data-dir="1">&#x203A;</button>
+    </div>
+    <div id="gal-dots" class="gal-dots" aria-label="Gallery pages"></div>
+  </div>
+</section>
+
+<script>
+(function() {
+  var wrap = document.getElementById('gallery-wrap');
+  var track = document.getElementById('gallery-track');
+  var dotsBox = document.getElementById('gal-dots');
+  if (!wrap || !track) return;
+
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.gallery-slide'));
+  var prevBtn = wrap.querySelector('.gal-arrow.prev');
+  var nextBtn = wrap.querySelector('.gal-arrow.next');
+
+  if (wrap.dataset.prevImg && prevBtn) {
+    prevBtn.style.background = 'transparent'; prevBtn.style.border = '0'; prevBtn.style.boxShadow = 'none';
+    prevBtn.innerHTML = '<img src="' + wrap.dataset.prevImg + '" alt="Prev" />';
+  }
+  if (wrap.dataset.nextImg && nextBtn) {
+    nextBtn.style.background = 'transparent'; nextBtn.style.border = '0'; nextBtn.style.boxShadow = 'none';
+    nextBtn.innerHTML = '<img src="' + wrap.dataset.nextImg + '" alt="Next" />';
+  }
+
+  var dots = [];
+  if (dotsBox && slides.length > 1) {
+    slides.forEach(function(slide, i) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'gal-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+      d.addEventListener('click', function() {
+        track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      });
+      dotsBox.appendChild(d);
+      dots.push(d);
+    });
+  }
+
+  function syncUI() {
+    var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth - 4);
+    if (prevBtn) prevBtn.classList.toggle('is-edge', track.scrollLeft <= 4);
+    if (nextBtn) nextBtn.classList.toggle('is-edge', track.scrollLeft >= maxScroll);
+    if (dots.length && slides.length) {
+      var step = slides[0].offsetWidth + 16;
+      var idx = Math.min(dots.length - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+      dots.forEach(function(d, i) { d.classList.toggle('active', i === idx); });
+    }
+  }
+
+  [prevBtn, nextBtn].forEach(function(btn) {
+    if (!btn) return;
+    btn.addEventListener('click', function() {
+      var step = slides.length ? slides[0].offsetWidth + 16 : 300;
+      track.scrollBy({ left: parseInt(btn.dataset.dir, 10) * step, behavior: 'smooth' });
+    });
+  });
+
+  track.addEventListener('scroll', syncUI, { passive: true });
+  syncUI();
+})();
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- DIVIDER 5 -->
+    <b:widget id='HTML7' locked='false' title='Divider 5' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<div class="w-overlap-divider" aria-hidden="true"
+  style="--div-w-mob: 270px; --div-w-desk: 460px; --div-shift-y: 0px; --div-pad: 0px;">
+  <img loading="lazy" decoding="async" alt=""
+    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhUpAMKp7h-UnBPjJfTjwVAZWv22aVhXtk0ZBUL0gS0azG25Ek7yr1_jFnfVrKmMOMWV3h2JydZCK62Yc1I20MiMlDARfELxbYzq_lgLFboYnZFpYPmCkr2AZlTeMO_xOfDp-rF9hOxEPT7xZI93y9wEUDTFA5nQ0g3RxaKVaryYYHmfmvLUv4tQNeMwbk/s1600/divider1sml.png" />
+</div>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 14: PRE-WEDDING FILM -->
+    <b:widget id='HTML214' locked='false' title='14. Pre-Wedding Film (Natural Cinema Embed)' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 14: NATURAL CINEMA PRE-WEDDING FILM
+  Tokens: {{YT_FILM_ID}}, {{FILM_POSTER_URL}}
+-->
+<style>
+  .cinema-frame { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 9; background: #141110; border: 6px solid #fff; box-shadow: 0 18px 40px rgba(45, 38, 34, 0.16); cursor: pointer; }
+  .cinema-poster { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .cinema-frame:hover .cinema-poster { transform: scale(1.03); }
+  .cinema-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.58)); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 1rem; }
+  .play-orb { width: 66px; height: 66px; border-radius: 50%; background: rgba(255,255,255,0.22); backdrop-filter: blur(8px); border: 2px solid #fff; display: grid; place-items: center; margin-bottom: 0.65rem; transition: transform 0.25s ease; }
+  .cinema-frame:hover .play-orb { transform: scale(1.08); }
+  .cinema-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+
+<section id="film" class="w-section" data-corner-tl="" data-corner-tr="" data-corner-bl="" data-corner-br="" data-bg-texture="" data-bg-video="">
+  <div class="w-inner">
+    <p class="w-kicker">Save The Date Film</p>
+    <h2 class="w-title">Our Pre-Wedding Story</h2>
+    <div id="prewed-player" class="cinema-frame" data-yt-id="{{YT_FILM_ID}}">
+      <img class="cinema-poster" loading="lazy" src="{{FILM_POSTER_URL}}" alt="Watch Pre-Wedding Film" />
+      <div class="cinema-overlay">
+        <div class="play-orb">&#x25B6;</div>
+        <strong class="serif" style="font-size:1.45rem;">Watch Our Film</strong>
+        <span style="font-size:0.8rem;opacity:0.88;">Tap to play in cinema view</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  var el = document.getElementById('prewed-player');
+  if (!el) return;
+  el.addEventListener('click', function() {
+    if (el.dataset.loaded || !el.dataset.ytId) return;
+    el.dataset.loaded = '1';
+    el.innerHTML = '<iframe src="https://www.youtube.com/embed/' + el.dataset.ytId + '?autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  });
+})();
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 15: WEDDING LIVE STREAM -->
+    <b:widget id='HTML215' locked='false' title='15. Wedding Live Stream' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 15: WEDDING LIVE STREAM
+  Tokens: {{YT_LIVE_ID}}, {{LIVE_POSTER_URL}}, {{WEDDING_DATE_SHORT}}, {{LIVE_TIME_TEXT}}
+-->
+<style>
+  .live-frame { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 9; background: #141110; border: 6px solid #fff; box-shadow: 0 18px 40px rgba(45, 38, 34, 0.16); cursor: pointer; }
+  .live-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .live-frame:hover img { transform: scale(1.03); }
+  .live-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.62)); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 1rem; }
+  .live-play { width: 66px; height: 66px; border-radius: 50%; background: rgba(255,255,255,0.22); backdrop-filter: blur(8px); border: 2px solid #fff; display: grid; place-items: center; margin-bottom: 0.65rem; transition: transform 0.25s ease; }
+  .live-frame:hover .live-play { transform: scale(1.08); }
+  .live-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: #c62828; color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; padding: 0.25rem 0.72rem; border-radius: 999px; margin-bottom: 0.6rem; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: livePulse 1.3s infinite; }
+  @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  .live-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+
+<section id="live" class="w-section" data-corner-tl="" data-corner-tr="" data-corner-bl="" data-corner-br="" data-bg-texture="" data-bg-video="">
+  <div class="w-inner">
+    <p class="w-kicker">Join Us From Anywhere</p>
+    <h2 class="w-title">Watch Live Ceremony</h2>
+    <div id="live-player" class="live-frame" data-yt-id="{{YT_LIVE_ID}}">
+      <img loading="lazy" src="{{LIVE_POSTER_URL}}" alt="Wedding Live Stream" />
+      <div class="live-overlay">
+        <span class="live-badge"><span class="live-dot"></span> LIVE STREAM</span>
+        <div class="live-play">&#x25B6;</div>
+        <strong class="serif" style="font-size:1.35rem;">{{WEDDING_DATE_SHORT}} &bull; {{LIVE_TIME_TEXT}}</strong>
+        <span style="font-size:0.8rem;opacity:0.9;">Tap to open live broadcast</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  var el = document.getElementById('live-player');
+  if (!el) return;
+  el.addEventListener('click', function() {
+    if (el.dataset.loaded || !el.dataset.ytId) return;
+    el.dataset.loaded = '1';
+    el.innerHTML = '<iframe src="https://www.youtube.com/embed/' + el.dataset.ytId + '?autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  });
+})();
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- DIVIDER 6 -->
+    <b:widget id='HTML4' locked='false' title='Divider 6' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<div class="w-overlap-divider" aria-hidden="true"
+  style="--div-w-mob: 270px; --div-w-desk: 460px; --div-shift-y: 0px; --div-pad: 0px;">
+  <img loading="lazy" decoding="async" alt=""
+    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhUpAMKp7h-UnBPjJfTjwVAZWv22aVhXtk0ZBUL0gS0azG25Ek7yr1_jFnfVrKmMOMWV3h2JydZCK62Yc1I20MiMlDARfELxbYzq_lgLFboYnZFpYPmCkr2AZlTeMO_xOfDp-rF9hOxEPT7xZI93y9wEUDTFA5nQ0g3RxaKVaryYYHmfmvLUv4tQNeMwbk/s1600/divider1sml.png" />
+</div>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 16: RSVP & BLESSINGS WALL -->
+    <b:widget id='HTML216' locked='false' title='16. RSVP &amp; Blessings Wall (Google Sheets)' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 16: RSVP & LIVE WISHES WALL
+  Tokens: {{RSVP_SCRIPT_URL}}, {{RSVP_DEADLINE}}, {{GROOM_NAME}}, {{BRIDE_NAME}}
+-->
+<style>
+  .w-field { margin-bottom: 0.9rem; }
+  .w-field label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .w-input, .w-select, .w-textarea { width: 100%; padding: 0.72rem 0.9rem; border-radius: 12px; border: 1px solid rgba(45, 38, 34, 0.2); font-family: inherit; font-size: 0.95rem; background: #fff; }
+  .rsvp-num-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .wish-item { padding: 0.9rem 1rem; border-radius: 14px; background: var(--bg); border-left: 3px solid var(--gold); margin-bottom: 0.75rem; }
+  .wish-author { font-weight: 600; font-size: 0.88rem; color: var(--accent); }
+</style>
+
+<section id="rsvp" class="w-section" data-script-url="{{RSVP_SCRIPT_URL}}" data-corner-tl="" data-corner-tr="" data-corner-bl="" data-corner-br="">
+  <div class="w-inner">
+    <p class="w-kicker">{{RSVP_DEADLINE}}</p>
+    <h2 class="w-title">RSVP &amp; Blessings Wall</h2>
+    <div class="grid-2">
+      <form id="rsvp-form" class="w-card">
+        <h3>Confirm Attendance</h3>
+        <div class="w-field">
+          <label>Your Name *</label>
+          <input class="w-input" name="name" required placeholder="Full Name" />
+        </div>
+        <div class="w-field">
+          <label>Attending?</label>
+          <select id="rsvp-attending" class="w-select" name="attending">
+            <option value="Joyfully Accepts (All Events)">Joyfully Accepts (All Events)</option>
+            <option value="Wedding Ceremony Only">Wedding Ceremony Only</option>
+            <option value="Joining via Livestream">Joining via Livestream</option>
+            <option value="Regretfully Declines">Regretfully Declines</option>
+          </select>
+        </div>
+        <div class="rsvp-num-row">
+          <div class="w-field">
+            <label>Total Guests *</label>
+            <input id="rsvp-total" class="w-input" type="number" name="total_guests" min="0" max="25" value="1" required />
+          </div>
+          <div class="w-field">
+            <label>Veg Meals Preferred</label>
+            <input id="rsvp-veg" class="w-input" type="number" name="veg_meals" min="0" max="25" value="0" />
+          </div>
+        </div>
+        <div class="w-field">
+          <label>Blessing / Note for the Couple</label>
+          <textarea class="w-textarea" name="wish" rows="3" placeholder="Leave your blessings for {{GROOM_NAME}} &amp; {{BRIDE_NAME}}..."></textarea>
+        </div>
+        <button class="w-btn" type="submit" style="width:100%;">Send RSVP &amp; Blessing</button>
+        <p id="rsvp-status" style="font-size:0.85rem;margin-top:0.65rem;text-align:center;"></p>
+      </form>
+
+      <div class="w-card">
+        <h3>Warm Wishes</h3>
+        <div id="wishes-list" style="max-height:360px;overflow-y:auto;">
+          <div class="wish-item"><div class="wish-author">Family &amp; Friends</div>Wishing {{GROOM_NAME}} &amp; {{BRIDE_NAME}} a lifetime of laughter and love!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  var rsvpSec = document.getElementById('rsvp');
+  var rsvpForm = document.getElementById('rsvp-form');
+  var wishesList = document.getElementById('wishes-list');
+  var totalInput = document.getElementById('rsvp-total');
+  var vegInput = document.getElementById('rsvp-veg');
+  var scriptUrl = rsvpSec ? rsvpSec.dataset.scriptUrl : '';
+
+  function syncMealLimits() {
+    if (!totalInput || !vegInput) return;
+    var tot = Math.max(0, parseInt(totalInput.value || '0', 10));
+    vegInput.max = String(tot);
+    if (parseInt(vegInput.value || '0', 10) > tot) vegInput.value = String(tot);
+  }
+  if (totalInput) totalInput.addEventListener('input', syncMealLimits);
+  if (vegInput) vegInput.addEventListener('input', syncMealLimits);
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function(m) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+    });
+  }
+
+  function loadWishes() {
+    if (!scriptUrl || scriptUrl.indexOf('YOUR_GOOGLE') !== -1 || !wishesList) return;
+    fetch(scriptUrl)
+      .then(function(r) { return r.json(); })
+      .then(function(rows) {
+        if (!Array.isArray(rows) || !rows.length) return;
+        wishesList.innerHTML = rows.map(function(w) {
+          return '<div class="wish-item"><div class="wish-author">' + esc(w.name) + '</div>' + esc(w.wish) + '</div>';
+        }).join('');
+      }).catch(function() {});
+  }
+  loadWishes();
+
+  if (rsvpForm) {
+    rsvpForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      syncMealLimits();
+      var status = document.getElementById('rsvp-status');
+      if (!scriptUrl || scriptUrl.indexOf('YOUR_GOOGLE') !== -1) {
+        status.textContent = 'Demo mode: Paste your Google Apps Script URL in Widget 16 to save live.';
+        return;
+      }
+      status.textContent = 'Sending...';
+      var fd = new FormData(rsvpForm);
+      var payload = {};
+      fd.forEach(function(v, k) { payload[k] = v; });
+
+      fetch(scriptUrl, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) })
+        .then(function() {
+          status.textContent = 'Thank you! Your RSVP & blessing have been saved.';
+          rsvpForm.reset();
+          setTimeout(loadWishes, 1200);
+        })
+        .catch(function() { status.textContent = 'Could not send right now. Please try WhatsApp.'; });
+    });
+  }
+})();
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- DIVIDER 7 -->
+    <b:widget id='HTML5' locked='false' title='Divider 7' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<div class="w-overlap-divider" aria-hidden="true"
+  style="--div-w-mob: 270px; --div-w-desk: 460px; --div-shift-y: 0px; --div-pad: 0px;">
+  <img loading="lazy" decoding="async" alt=""
+    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhUpAMKp7h-UnBPjJfTjwVAZWv22aVhXtk0ZBUL0gS0azG25Ek7yr1_jFnfVrKmMOMWV3h2JydZCK62Yc1I20MiMlDARfELxbYzq_lgLFboYnZFpYPmCkr2AZlTeMO_xOfDp-rF9hOxEPT7xZI93y9wEUDTFA5nQ0g3RxaKVaryYYHmfmvLUv4tQNeMwbk/s1600/divider1sml.png" />
+</div>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 17: GIFTS, UPI, FAQS & DAY-OF CONTACTS -->
+    <b:widget id='HTML217' locked='false' title='17. Gifts, FAQs &amp; Day-of Contacts' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 17: GIFTS, UPI, FAQS & DAY-OF CONTACTS
+  Tokens: {{UPI_ID}}, {{CONTACT_1_NAME}}, {{CONTACT_1_TEL}}, {{CONTACT_1_PHONE}},
+          {{CONTACT_2_NAME}}, {{CONTACT_2_TEL}}, {{CONTACT_2_PHONE}}
+-->
+<style>
+  details.faq-item { border-bottom: 1px solid rgba(197, 155, 95, 0.3); padding: 0.85rem 0; }
+  details.faq-item summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; }
+  details.faq-item[open] summary::after { content: "\2212"; }
+</style>
+
+<section id="faq" class="w-section" data-corner-tl="" data-corner-tr="" data-corner-bl="" data-corner-br="">
+  <div class="w-inner w-card">
+    <p class="w-kicker">Good To Know</p>
+    <h2 class="w-title">Gifts, FAQs &amp; Contacts</h2>
+    <p style="text-align:center;color:var(--muted);">Your presence and blessings are our greatest gift. No boxed gifts, please.</p>
+    <div style="text-align:center;margin-bottom:1.25rem;">
+      <button id="copy-upi-btn" class="w-btn w-btn-outline w-btn-sm" type="button" data-upi="{{UPI_ID}}">Copy UPI Blessing ID</button>
+    </div>
+    <details class="faq-item"><summary>Are children welcome?</summary><p style="color:var(--muted);font-size:0.9rem;">Yes! We would love to celebrate with your whole family.</p></details>
+    <details class="faq-item"><summary>Is the venue wheelchair accessible?</summary><p style="color:var(--muted);font-size:0.9rem;">Yes, ramp access and ground-floor elevators are available from Main Gate.</p></details>
+    <details class="faq-item"><summary>Who can I call on the wedding day?</summary><p style="color:var(--muted);font-size:0.9rem;">{{CONTACT_1_NAME}}: <a href="tel:{{CONTACT_1_TEL}}">{{CONTACT_1_PHONE}}</a> &bull; {{CONTACT_2_NAME}}: <a href="tel:{{CONTACT_2_TEL}}">{{CONTACT_2_PHONE}}</a></p></details>
+  </div>
+</section>
+
+<script>
+(function() {
+  var btn = document.getElementById('copy-upi-btn');
+  if (!btn) return;
+  if (!btn.dataset.upi) { btn.style.display = 'none'; return; }
+  btn.addEventListener('click', function() {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(btn.dataset.upi || '').then(function() {
+        var orig = btn.textContent;
+        btn.textContent = 'UPI Copied \u2713';
+        setTimeout(function() { btn.textContent = orig; }, 1800);
+      });
+    }
+  });
+})();
+</script>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+    <!-- WIDGET 18: POST-WEDDING THANK YOU & ALBUM -->
+    <b:widget id='HTML218' locked='false' title='18. Post-Wedding Thank You &amp; Album' type='HTML' version='2' visible='false'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<section id="keepsake" class="w-section" data-corner-tl="" data-corner-tr="" data-corner-bl="" data-corner-br="">
+  <div class="w-inner w-card" style="text-align:center;">
+    <p class="w-kicker">Thank You</p>
+    <h2 class="w-title">Wedding Memories</h2>
+    <p>Thank you for filling our wedding weekend with warmth and joy. Browse our full wedding chapters below.</p>
+    <a class="w-btn w-btn-sm" href="{{ALBUM_URL}}" target="_blank" rel="noopener">Open Full Photo Album</a>
+  </div>
+</section>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+
+  </b:section>
+
+  <!-- =================================================================
+       LAYOUT ZONE 3: CUSTOMIZABLE FLOATING BOTTOM MENU
+       ================================================================= -->
+  <b:section id='v3-footer' name='3. Bottom Quick-Nav Bar' showaddelement='yes'>
+    <b:widget id='HTML219' locked='false' title='19. Floating Quick-Nav Bar (Customizable)' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<!--
+  WIDGET 19: CUSTOMIZABLE FLOATING BOTTOM MENU
+-->
+<style>
+  :root {
+    --nav-bg-color: rgba(45, 38, 34, 0.92);
+    --nav-bg-image: url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXDiyjKhjVEvdMj6BhOBzzT-jy9aRdCerltJsgRoSO32odPEVhM-cyqhPzPp3t3vVL7mUciH5OrTP2TirWt12gBBD4AIFvrat03JiZ-csMSoAJ7feIffvwHN90DyXHrIK5OPlBLRAZZv-CP-PAIu3t6_czjXEIMH6OYj1tx9rZExA-EK3HUXs_AQMA6NI/s1600/navigation%20background.png");
+    --nav-text-color: #faf6f0;
+    --nav-hover-color: #c59b5f;
+    --nav-border: 1px solid rgba(197, 155, 95, 0.38);
+    --nav-height: 48px;
+    --nav-max-width: 92vw;
+    --nav-radius: 999px;
+  }
+  .quick-nav {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 55;
+    height: var(--nav-height); max-width: var(--nav-max-width);
+    background-color: var(--nav-bg-color);
+    background-image: var(--nav-bg-image);
+    background-size: cover; background-position: center;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: var(--nav-border); border-radius: var(--nav-radius);
+    padding: 0 1.15rem; display: flex; align-items: center; gap: 0.95rem;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .quick-nav::-webkit-scrollbar { display: none; }
+  .quick-nav a { color: var(--nav-text-color); font-size: 0.82rem; font-weight: 500; white-space: nowrap; }
+  .quick-nav a:hover { color: var(--nav-hover-color); }
+</style>
+
+<nav class="quick-nav" aria-label="Quick navigation">
+  <a href="#hero">Home</a>
+  <a href="#events">Events</a>
+  <a href="#venue">Venues</a>
+  <a href="#gallery">Photos</a>
+  <a href="#rsvp">RSVP</a>
+</nav>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'><data:content/></b:includable>
+    </b:widget>
+  </b:section>
+
+  <!-- =================================================================
+       MINIMAL SHARED SECTION DECORATOR ENGINE
+       ================================================================= -->
+  <script>//<![CDATA[
+  (function() {
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('.w-section').forEach(function(sec) {
+      if (sec.dataset.bgTexture) {
+        sec.style.backgroundImage = 'url("' + sec.dataset.bgTexture + '")';
+      }
+
+      ['tl', 'tr', 'bl', 'br'].forEach(function(pos) {
+        var url = sec.dataset['corner' + pos.toUpperCase()];
+        if (url) {
+          var img = document.createElement('img');
+          img.src = url;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.className = 'w-corner ' + pos;
+          sec.appendChild(img);
+        }
+      });
+
+      var vidUrl = sec.dataset.bgVideo;
+      if (vidUrl && !prefersReduced) {
+        var wrap = document.createElement('div');
+        wrap.className = 'w-bg-video-wrap';
+        wrap.innerHTML = '<video class="w-bg-video" muted playsinline preload="none"><source src="' + vidUrl + '" type="video/mp4"/></video><div class="w-bg-overlay"></div>';
+        sec.prepend(wrap);
+
+        var v = wrap.querySelector('video');
+        var fading = false;
+        function smoothLoopRestart() {
+          if (fading) return;
+          fading = true;
+          v.classList.add('is-fading');
+          setTimeout(function() {
+            v.currentTime = 0;
+            v.play().catch(function() {});
+            v.classList.remove('is-fading');
+            setTimeout(function() { fading = false; }, 420);
+          }, 380);
+        }
+        v.addEventListener('timeupdate', function() {
+          if (!v.duration || fading) return;
+          if (v.duration - v.currentTime <= 0.45) smoothLoopRestart();
+        });
+        v.addEventListener('ended', smoothLoopRestart);
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      var vidObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) e.target.play().catch(function() {});
+          else e.target.pause();
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.w-bg-video').forEach(function(v) { vidObs.observe(v); });
+    }
+  })();
+  //]]></script>
+</body>
+</html>
